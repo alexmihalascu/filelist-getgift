@@ -1,26 +1,24 @@
-# 🎁 Filelist Gift Automation
+# Filelist Gift Automation
 
-This project automates the process of logging into **Filelist.io** and navigating to the gift page to extract specific information using **Puppeteer**.
+A desktop app that logs into Filelist.io with Puppeteer and claims the daily gift for every account you configure.
 
-## 📋 Requirements
+## Requirements
 
 - **Node.js 18+** and **npm** (only needed to run from source or build installers)
 - Works on **Windows**, **macOS**, and **Linux**
 
-> Packaged installers bundle everything (including Chromium) — end users need
-> nothing pre-installed.
+> The packaged installers include everything, Chromium too, so there is
+> nothing else to install.
 
-## 🚀 Setup
+## Setup
 
 1. **Clone the Repository**
-   Clone this repository to your local machine:
 
    ```bash
    git clone https://github.com/alexmihalascu/filelist-getgift.git
    ```
 
 2. **Navigate to the Project Directory**
-   After cloning, move into the project directory:
 
    ```bash
    cd filelist-getgift
@@ -60,7 +58,7 @@ This project automates the process of logging into **Filelist.io** and navigatin
        }
      ]
      ```
-   - Replace `yourUsername` and `yourPassword` with your actual **Filelist.io** credentials. ⚠️ `config.json` is git-ignored so your credentials are never committed — keep it secure and do not share it.
+   - Replace `yourUsername` and `yourPassword` with your actual **Filelist.io** credentials. `config.json` is git-ignored, so it won't be committed. Don't share it.
    - **Multiple Accounts**: If you have multiple accounts, you can add them to the `config.json` file as follows:
      ```json
      [
@@ -76,7 +74,7 @@ This project automates the process of logging into **Filelist.io** and navigatin
      ]
      ```
 
-## 🎮 Usage
+## Usage
 
 To run the script, use the following command:
 
@@ -89,8 +87,6 @@ Alternatively, you can use:
 - On Windows: `setup.bat`
 - On macOS/Linux: `./start.sh`
 
-The script will log into **Filelist.io**, navigate to the gift page, and extract the specified information.
-
 ### Running without the GUI
 
 ```bash
@@ -98,7 +94,7 @@ npm run gift        # claim gifts for all configured accounts
 npm run test:auth   # test credentials for all configured accounts
 ```
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 filelist-getgift/
@@ -113,10 +109,10 @@ filelist-getgift/
     └── utils.js         # Shared helpers: paths, OS-aware launch options, config
 ```
 
-## 📦 Building Installers (Windows / macOS / Linux)
+## Building Installers (Windows / macOS / Linux)
 
 The app runs Puppeteer **inside** the Electron process, so packaged builds do
-**not** require Node.js or a system Chrome on the end user's machine — Chromium
+**not** require Node.js or a system Chrome on the end user's machine. Chromium
 is bundled automatically.
 
 ```bash
@@ -134,6 +130,6 @@ CI on) each target operating system.
 > the per-user app-data directory (writable on every OS), not next to the
 > executable. When run from source, they stay in the project root.
 
-## 📄 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE).
